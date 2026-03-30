@@ -1,0 +1,44 @@
+---
+title: "Updating OSM data with R"
+format: gfm
+---
+
+
+## Set-up
+
+```{r}
+pkg <- c("arcpullr","sf","osmapiR","tidyverse")
+pak::pkg_install(pkg)
+sapply(pkg, require, character.only = TRUE)
+```
+
+
+## Autheticating on OSM server 
+
+```{r}
+# Switching to testing server
+set_osmapi_connection("testing")
+
+# For authenticating on the testing server
+authenticate_osmapi()
+```
+
+## Downloading Official data from Leeds ArcServer
+
+
+```{r}
+url <- "https://mapservices.leeds.gov.uk/arcgis/rest/services/Public/Transportation/MapServer/7"
+
+moving_orders <- get_spatial_layer(url,sf_type = "esriGeometryPolygon")
+
+```
+
+## Obtaining the relevant OSM data for updating
+
+
+
+## Processing the spatial data
+
+
+
+## Uploading data
